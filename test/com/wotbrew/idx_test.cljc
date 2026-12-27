@@ -20,6 +20,11 @@
       (is (= (count v) (count v2)))
       (is (= (seq v) (seq v2)))
 
+      (is (= (reduce + v) (reduce + v2)))
+      (is (= (reduce + 10 v) (reduce + 10 v2)))
+      (is (= (reduce + (vec (range 1))) (reduce + (auto (vec (range 1))))))
+      (is (= (reduce + []) (reduce + (auto []))))
+
       (is (= (filter even? v) (sort (lookup v2 (pred even?)))))
       (is (sequential? (lookup v2 (pred even?))))
       (is (identical? (p/-get-index v2 (pred even?) :idx/hash) (p/-get-index v2 (pred even?) :idx/hash)))

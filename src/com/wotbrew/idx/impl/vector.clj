@@ -2,7 +2,7 @@
   (:require [com.wotbrew.idx.impl.protocols :as p]
             [com.wotbrew.idx.impl.index :as i])
   (:import (java.util RandomAccess List)
-           (clojure.lang IHashEq Counted IObj IMeta IPersistentVector Seqable Reversible Indexed IPersistentCollection IPersistentStack ILookup Associative IFn Sequential ArityException IReduceInit IKVReduce)))
+           (clojure.lang IHashEq Counted IObj IMeta IPersistentVector Seqable Reversible Indexed IPersistentCollection IPersistentStack ILookup Associative IFn Sequential ArityException IReduce IKVReduce)))
 
 (deftype IndexedPersistentVector
   [v
@@ -176,7 +176,8 @@
   (call [this] (throw (ArityException. 0 "IndexedPersistentVector")))
   Runnable
   (run [this] (throw (ArityException. 0 "IndexedPersistentVector")))
-  IReduceInit
+  IReduce
+  (reduce [this f] (reduce f v))
   (reduce [this f init] (reduce f init v))
   IKVReduce
   (kvreduce [this f init] (reduce-kv f init v))
